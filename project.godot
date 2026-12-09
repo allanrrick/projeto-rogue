@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="ProjetoRogue"
-run/main_scene="uid://db6u5ry6npflh"
+run/main_scene="uid://dxeyw2rue8gsh"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -34,6 +34,7 @@ window/stretch/aspect="expand"
 player=""
 attack=""
 loot=""
+button=""
 
 [input]
 
