@@ -4,9 +4,6 @@
 
 [node name="ossosAmaldiçoados" type="Node2D" unique_id=1658946598]
 script = ExtResource("1_lftbu")
-raio = null
-velocidade = null
-velocidade_rotacao = null
 
 [node name="Duration" type="Timer" parent="." unique_id=24516491]
 
