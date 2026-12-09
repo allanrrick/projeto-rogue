@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://cyuemtqbbx044" path="res://Assets/tiles/Tileset.png" id="5_yp48q"]
 [ext_resource type="AudioStream" uid="uid://8ypjcb6wmah6" path="res://Assets/Audio/Music/Untitled.mp3" id="7_ubbiv"]
 [ext_resource type="PackedScene" uid="uid://ve54rq53kf04" path="res://Scenes/Loot/exp_fruit.tscn" id="8_6yy46"]
+[ext_resource type="Script" uid="uid://c3tuls2cigmuc" path="res://Scenes/pause_menu.gd" id="9_f6sb3"]
+[ext_resource type="FontFile" uid="uid://4vgswk20x2wg" path="res://Assets/Fonts/lanapixel.ttf" id="10_mn0nn"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lrus4"]
 bg_color = Color(0.055173576, 0.74277526, 0.091015704, 1)
@@ -2340,6 +2342,9 @@ texture = ExtResource("5_yp48q")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_6yy46")
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mn0nn"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
 [node name="Scene" type="Node2D" unique_id=994620687]
 y_sort_enabled = true
 
@@ -2354,7 +2359,6 @@ region_enabled = true
 region_rect = Rect2(-1000, -1000, 1000, 1000)
 
 [node name="Player" parent="." unique_id=97180810 instance=ExtResource("2_p6gg1")]
-vida_maxima = 100
 
 [node name="ProgressBar" type="ProgressBar" parent="Player" unique_id=938694572]
 anchors_preset = -1
@@ -2406,3 +2410,53 @@ autoplay = true
 [node name="ExperienceFruit" parent="Loot" unique_id=1694004884 instance=ExtResource("8_6yy46")]
 position = Vector2(73, -28)
 experience = 100
+
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1110640112]
+script = ExtResource("9_f6sb3")
+
+[node name="Panel" type="Panel" parent="PauseMenu" unique_id=154523956]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mn0nn")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu/Panel" unique_id=1814336516]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="PauseMenu/Panel/VBoxContainer" unique_id=2066298097]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("10_mn0nn")
+theme_override_font_sizes/font_size = 36
+text = "Jogo Pausado"
+
+[node name="ContinueButton" type="Button" parent="PauseMenu/Panel/VBoxContainer" unique_id=1556385603]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("10_mn0nn")
+theme_override_font_sizes/font_size = 36
+text = "Resumir"
+
+[node name="MenuButton" type="Button" parent="PauseMenu/Panel/VBoxContainer" unique_id=257331688]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("10_mn0nn")
+theme_override_font_sizes/font_size = 36
+text = "Menu Inicial"

@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://dxeyw2rue8gsh"]
+
+[ext_resource type="FontFile" uid="uid://4vgswk20x2wg" path="res://Assets/Fonts/lanapixel.ttf" id="1_1rerr"]
+[ext_resource type="Script" uid="uid://df0e1fj3wkvf0" path="res://Scenes/menu.gd" id="1_xhh6f"]
+
+[node name="Menu" type="Control" unique_id=1490805870]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xhh6f")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1742235787]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=552694723]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.2
+anchor_right = 0.5
+anchor_bottom = 0.2
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameTitle" type="Label" parent="VBoxContainer" unique_id=1141490369]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_1rerr")
+theme_override_font_sizes/font_size = 48
+text = "FOLCLORE SURVIVORS"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/GameTitle" unique_id=1665308370]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 2.5
+anchor_right = 1.0
+anchor_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/GameTitle/HBoxContainer" unique_id=261700636]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Play" type="Button" parent="VBoxContainer/GameTitle/HBoxContainer/VBoxContainer" unique_id=1879709852 groups=["button"]]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_1rerr")
+theme_override_font_sizes/font_size = 36
+text = "Jogar"
+
+[node name="Quit" type="Button" parent="VBoxContainer/GameTitle/HBoxContainer/VBoxContainer" unique_id=1480760873 groups=["button"]]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_1rerr")
+theme_override_font_sizes/font_size = 36
+text = "Sair"
