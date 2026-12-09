@@ -2342,6 +2342,9 @@ texture = ExtResource("5_yp48q")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_6yy46")
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mn0nn"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
 [node name="Scene" type="Node2D" unique_id=994620687]
 y_sort_enabled = true
 
@@ -2423,6 +2426,7 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mn0nn")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu/Panel" unique_id=1814336516]
 layout_mode = 1
