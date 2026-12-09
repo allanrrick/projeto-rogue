@@ -34,14 +34,16 @@ var particle_elapsed = 0.0;
 @onready var snd_level_up = %SFXLevelUp
 
 ## Attacks
-var fireBall = preload("res://Scenes/Player/fire_ball.tscn");
+var fireBall = preload("res://Scenes/Player/Weapons/fire_ball.tscn");
+var cursedBones = preload("res://Scenes/Player/Weapons/cursed_bones.tscn")
 
 ## AttacksNodes
 @onready var fireBallTimer = get_node("%FireBallTimer");
 @onready var fireBallAttackTimer = get_node("%FireBallAttackTimer");
+@onready var cursedBonesTimer = %CBonesTimer
 
 ## Upgrades
-var collected_upgrades = []
+var collected_upgrades = ["fireball1"]
 var upgrade_options = []
 var armor = 0
 var weapon_cooldown = 0
@@ -53,6 +55,11 @@ var fireball_level = 1;
 var fireball_ammo = 0;
 var fireball_baseammo = 1;
 var fireball_attackSpeed = 1.5;
+
+# Cursed Bones
+var bones_level = 0;
+var bones_attackSpeed = 5;
+var bones_active = false;
 
 # Enemy
 var enemies_close = [];
@@ -145,6 +152,10 @@ func attack():
 		fireBallTimer.wait_time = fireball_attackSpeed * (1 - weapon_cooldown);
 		if fireBallTimer.is_stopped():
 			fireBallTimer.start();
+	if bones_level > 0 && not bones_active:
+		cursedBonesTimer.wait_time = bones_attackSpeed * (1 - weapon_cooldown);
+		if cursedBonesTimer.is_stopped():
+			cursedBonesTimer.start();
 
 
 func _on_fire_ball_timer_timeout() -> void:
@@ -164,6 +175,21 @@ func _on_fire_ball_attack_timer_timeout() -> void:
 			fireBallAttackTimer.start();
 		else:
 			fireBallAttackTimer.stop();
+			
+func _on_c_bones_timer_timeout() -> void:
+	var cursed_bones_attack = cursedBones.instantiate();
+	cursed_bones_attack.level = bones_level
+	bones_active = true
+	cursedBonesTimer.stop()
+	if cursed_bones_attack.has_signal("cursed_bones_stopped"):
+		if not cursed_bones_attack.is_connected("cursed_bones_stopped", Callable(self, "_on_c_bones_duration_timeout")):
+			cursed_bones_attack.connect("cursed_bones_stopped", Callable(self, "_on_c_bones_duration_timeout"));
+	add_child(cursed_bones_attack);
+
+func _on_c_bones_duration_timeout():
+	bones_active = false
+	attack()
+	
 
 func get_random_target():
 	if enemies_close.size() > 0:
@@ -185,7 +211,6 @@ func _on_grab_area_area_entered(area: Area2D) -> void:
 	if area.is_in_group("loot"):
 		area.target = self
 	
-
 func _on_collect_area_area_entered(area: Area2D) -> void:
 	if area.is_in_group("loot"):
 		var fruit_exp = area.collect()
@@ -250,6 +275,14 @@ func upgrade_character(upgrade):
 		"fireball4":
 			fireball_level = 4
 			fireball_baseammo += 2
+		"cursedbone1":
+			bones_level = 1
+		"cursedbone2":
+			bones_level = 2
+		"cursedbone3":
+			bones_level = 3
+		"cursedbone4":
+			bones_level = 4
 		"armor1","armor2","armor3","armor4":
 			armor += 1
 		"speed1","speed2","speed3":

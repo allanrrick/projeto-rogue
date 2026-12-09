@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dc0vq2fi7b4oi"]
+
+[ext_resource type="Script" uid="uid://drvdf45t3gvii" path="res://Scenes/Player/Weapons/cursed_bones.gd" id="1_lftbu"]
+
+[node name="ossosAmaldiçoados" type="Node2D" unique_id=1658946598]
+script = ExtResource("1_lftbu")
+raio = null
+velocidade = null
+velocidade_rotacao = null
+
+[node name="Duration" type="Timer" parent="." unique_id=24516491]
+
+[connection signal="timeout" from="Duration" to="." method="_on_duration_timeout"]

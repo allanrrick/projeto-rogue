@@ -8,7 +8,7 @@ const UPGRADES = {
 	"fireball1":{
 		"icon": WEAPON_PATH + "fire_ball.png",
 		"display_name": "Bola de Fogo",
-		"details": "Uma bola flamejanto lançada aleatoriamente",
+		"details": "Uma bola flamejante lançada aleatoriamente",
 		"level": "Level: 1",
 		"prerequisite": [],
 		"type": "weapon"
@@ -35,6 +35,38 @@ const UPGRADES = {
 		"details": "2 bolas de fogo adicionais são lançadas",
 		"level": "Level: 4",
 		"prerequisite": ["fireball3"],
+		"type": "weapon"
+	},
+	"cursedbone1":{
+		"icon": WEAPON_PATH + "cursed_bone.png",
+		"display_name": "Ossos Amaldiçoados",
+		"details": "Um osso amaldiçoado que orbita o personagem",
+		"level": "Level: 1",
+		"prerequisite": [],
+		"type": "weapon"
+	},
+	"cursedbone2":{
+		"icon": WEAPON_PATH + "cursed_bone.png",
+		"display_name": "Ossos Amaldiçoados",
+		"details": "Aumenta a duração em +5s e o dano em +3",
+		"level": "Level: 2",
+		"prerequisite": ["cursedbone1"],
+		"type": "weapon"
+	},
+	"cursedbone3":{
+		"icon": WEAPON_PATH + "cursed_bone.png",
+		"display_name": "Ossos Amaldiçoados",
+		"details": "Aumenta a velocidade da orbita e lança 1 osso adicional",
+		"level": "Level: 3",
+		"prerequisite": ["cursedbone2"],
+		"type": "weapon"
+	},
+	"cursedbone4":{
+		"icon": WEAPON_PATH + "cursed_bone.png",
+		"display_name": "Ossos Amaldiçoados",
+		"details": "Aumenta a duração e a velocidade da orbita",
+		"level": "Level: 4",
+		"prerequisite": ["cursedbone3"],
 		"type": "weapon"
 	},
 	"armor1":{
