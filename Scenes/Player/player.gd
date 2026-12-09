@@ -156,6 +156,7 @@ func _on_fire_ball_attack_timer_timeout() -> void:
 		var fireball_attack = fireBall.instantiate();
 		fireball_attack.position = position;
 		fireball_attack.target = get_random_target();
+		fireball_attack.level = fireball_level
 		add_child(fireball_attack);
 		som_fireBall.play()
 		fireball_ammo -= 1;
@@ -245,7 +246,7 @@ func upgrade_character(upgrade):
 			fireball_level = 2
 			fireball_baseammo += 1
 		"fireball3":
-			fireball_ammo = 3
+			fireball_level = 3
 		"fireball4":
 			fireball_level = 4
 			fireball_baseammo += 2
