@@ -6,7 +6,7 @@ var rotation_speed = 5;
 var damage = 2;
 var attack_size = 1.0;
 var area_radio = 60;
-var knockback_strength = 50
+var knockback_strength = 30
 var duration = 5;
 var bones_amount = 1;
 
@@ -18,7 +18,6 @@ var bones = [];
 
 var angle: float = 0.0
 
-signal remove_from_array(object: Object) #Sinal emitido para a hurtbox do tipo HitOnce
 signal cursed_bones_stopped() #Sinal emitido para o player quando o ataque acaba
 
 func _ready():
@@ -29,28 +28,28 @@ func _ready():
 			damage = 2;
 			attack_size = 1.0 * (1 + player.weapon_size);
 			bones_amount = 1 + player.additional_attacks
-			knockback_strength = 50;
+			knockback_strength = 30;
 		2:
 			duration = 10;
 			speed = 2;
 			damage = 4;
 			attack_size = 1.0 * (1 + player.weapon_size);
 			bones_amount = 1 + player.additional_attacks
-			knockback_strength = 50;	
+			knockback_strength = 30;	
 		3:
 			duration = 10;
 			speed = 4;
 			damage = 4;
 			attack_size = 1.0 * (1 + player.weapon_size);
 			bones_amount = 2 + player.additional_attacks
-			knockback_strength = 50;
+			knockback_strength = 30;
 		4:
 			duration = 15;
 			speed = 6;
 			damage = 4;
 			attack_size = 1.0 * (1 + player.weapon_size);
 			bones_amount = 2 + player.additional_attacks
-			knockback_strength = 50;
+			knockback_strength = 30;
 			
 	var tween = create_tween()
 	tween.tween_property(self,"scale",Vector2(1,1)*attack_size,1).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
@@ -70,6 +69,7 @@ func _process(delta: float) -> void:
 		var bone_angle := angle + i * step
 		bones[i].position = Vector2.from_angle(bone_angle) * area_radio
 		bones[i].rotation -= rotation_speed * delta
+		bones[i].angle = Vector2.from_angle(bone_angle)
 		
 
 func _spawn_bones():
@@ -81,7 +81,6 @@ func _spawn_bones():
 		add_child(bone)
 
 func _on_duration_timeout() -> void:
-	remove_from_array.emit(self)
 	cursed_bones_stopped.emit()
 	queue_free()
 	
