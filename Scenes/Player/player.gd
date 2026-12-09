@@ -107,7 +107,6 @@ func movement():
 		sprite.play("idle");
 	
 	velocity = dir.normalized() * actual_speed ;
-	print(actual_speed)
 	move_and_slide();
 
 func dash():
@@ -128,13 +127,13 @@ func _on_dash_cooldown_timeout() -> void:
 	
 	
 func receber_dano(quantidade: int) -> void:
-	var damage = clamp(quantidade - armor, 1.0, 999.0)
 	if esta_morto or quantidade <= 0:
 		return
-	vida_atual = max(vida_atual - damage, 0)
-	som_dano.play();
-	vida_alterada.emit(vida_atual);
-	print(vida_atual);
+	var damage := clampi(quantidade - armor, 1, 999)
+	vida_atual = maxi(vida_atual - damage, 0)
+	som_dano.play()
+	vida_alterada.emit(vida_atual)
+	print(vida_atual)
 	if vida_atual <= 0:
 		morrer()
 		return
@@ -145,7 +144,7 @@ func morrer() -> void:
 	velocity = Vector2.ZERO
 
 func _on_hurt_box_hurt(damage: Variant, _angle, _knockback) -> void:
-	receber_dano(damage);
+	receber_dano(int(damage))
 
 func attack():
 	if fireball_level > 0:

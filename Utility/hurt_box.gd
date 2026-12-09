@@ -8,6 +8,7 @@ extends Area2D
 signal hurt(damage, angle, knockback)
 
 var hit_once_array = []
+var is_on_cooldown := false
 
 ## executa quando duas areas colidirem
 func _on_area_entered(area: Area2D) -> void:
@@ -15,6 +16,9 @@ func _on_area_entered(area: Area2D) -> void:
 		if area.get("damage") != null:
 			match HurtBoxType:
 				0: #CoolDown
+					if is_on_cooldown:
+						return
+					is_on_cooldown = true
 					## desabilita collision shape
 					collision.call_deferred("set", "disabled", true);
 					## inicia cooldown pro ataque
@@ -46,5 +50,6 @@ func _remove_from_hit_once_array(object: Object):
 
 
 func _on_disable_timer_timeout() -> void:
+	is_on_cooldown = false
 	## habilita collision shape quando o cooldown terminar
 	collision.call_deferred("set", "disabled", false);
