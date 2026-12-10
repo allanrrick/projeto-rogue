@@ -285,7 +285,7 @@ func upgrade_character(upgrade):
 		"armor1","armor2","armor3","armor4":
 			armor += 1
 		"speed1","speed2","speed3":
-			speed_modifier += 0.5
+			speed_modifier += 0.05
 			update_speed()
 		"size1","size2","size3":
 			weapon_size += 0.10
