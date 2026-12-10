@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://soxxpmjui745" path="res://Utility/hurt_box.tscn" id="3_6t5aa"]
 [ext_resource type="AudioStream" uid="uid://8bmwnqv1t4lp" path="res://Assets/Audio/SFX/hitPlayer3.wav" id="4_htcer"]
 [ext_resource type="AudioStream" uid="uid://ibgtjndqoot8" path="res://Assets/Audio/SFX/fireBallSound.wav" id="5_htcer"]
-[ext_resource type="PackedScene" uid="uid://dc0vq2fi7b4oi" path="res://Scenes/Weapons/ossos_amaldiçoados.tscn" id="7_0u5uq"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rt1x0"]
 shader = ExtResource("2_mtuoh")
@@ -154,6 +153,10 @@ wait_time = 1.5
 unique_name_in_owner = true
 wait_time = 0.075
 
+[node name="CBonesTimer" type="Timer" parent="Attack" unique_id=1879611823]
+unique_name_in_owner = true
+one_shot = true
+
 [node name="EnemyScan" type="Area2D" parent="." unique_id=115559215]
 visible = false
 collision_layer = 4
@@ -173,8 +176,6 @@ stream = ExtResource("5_htcer")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1027833136]
 libraries/ = SubResource("AnimationLibrary_0u5uq")
-
-[node name="ossosAmaldiçoados" parent="." unique_id=1658946598 instance=ExtResource("7_0u5uq")]
 
 [node name="GrabArea" type="Area2D" parent="." unique_id=1553369909]
 collision_mask = 8
@@ -250,6 +251,7 @@ unique_name_in_owner = true
 [connection signal="hurt" from="HurtBox" to="." method="_on_hurt_box_hurt"]
 [connection signal="timeout" from="Attack/FireBallTimer" to="." method="_on_fire_ball_timer_timeout"]
 [connection signal="timeout" from="Attack/FireBallTimer/FireBallAttackTimer" to="." method="_on_fire_ball_attack_timer_timeout"]
+[connection signal="timeout" from="Attack/CBonesTimer" to="." method="_on_c_bones_timer_timeout"]
 [connection signal="body_entered" from="EnemyScan" to="." method="_on_enemy_scan_body_entered"]
 [connection signal="body_exited" from="EnemyScan" to="." method="_on_enemy_scan_body_exited"]
 [connection signal="area_entered" from="GrabArea" to="." method="_on_grab_area_area_entered"]
