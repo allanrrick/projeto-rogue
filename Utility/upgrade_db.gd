@@ -104,7 +104,7 @@ const UPGRADES = {
 	"speed1":{
 		"icon": ICON_PATH + "feather.png",
 		"display_name": "Pena Veloz",
-		"details": "Aumenta a Velocidade de Movimento em 50% do valor base",
+		"details": "Aumenta a Velocidade de Movimento em 5% do valor base",
 		"level": "Level: 1",
 		"prerequisite": [],
 		"type": "upgrade"
@@ -112,7 +112,7 @@ const UPGRADES = {
 	"speed2":{
 		"icon": ICON_PATH + "feather.png",
 		"display_name": "Pena Veloz",
-		"details": "Aumenta a Velocidade de Movimento em um adicional de 50% do valor base",
+		"details": "Aumenta a Velocidade de Movimento em um adicional de 5% do valor base",
 		"level": "Level: 2",
 		"prerequisite": ["speed1"],
 		"type": "upgrade"
@@ -120,7 +120,7 @@ const UPGRADES = {
 	"speed3":{
 		"icon": ICON_PATH + "feather.png",
 		"display_name": "Pena Veloz",
-		"details": "Aumenta a Velocidade de Movimento em um adicional de 50% do valor base",
+		"details": "Aumenta a Velocidade de Movimento em um adicional de 5% do valor base",
 		"level": "Level: 3",
 		"prerequisite": ["speed2"],
 		"type": "upgrade"
