@@ -2,6 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://4vgswk20x2wg" path="res://Assets/Fonts/lanapixel.ttf" id="1_1rerr"]
 [ext_resource type="Script" uid="uid://df0e1fj3wkvf0" path="res://Scenes/menu.gd" id="1_xhh6f"]
+[ext_resource type="Texture2D" uid="uid://b5x7ckj6ld7jq" path="res://Assets/bg.png" id="2_cayip"]
 
 [node name="Menu" type="Control" unique_id=1490805870]
 layout_mode = 3
@@ -20,6 +21,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=937901660]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_cayip")
+expand_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=552694723]
 layout_mode = 1
@@ -53,7 +64,7 @@ alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/GameTitle/HBoxContainer" unique_id=261700636]
 layout_mode = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 10
 
 [node name="Play" type="Button" parent="VBoxContainer/GameTitle/HBoxContainer/VBoxContainer" unique_id=1879709852 groups=["button"]]
 layout_mode = 2
