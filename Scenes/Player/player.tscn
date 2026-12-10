@@ -126,6 +126,11 @@ one_shot = true
 one_shot = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=493147447]
+limit_left = -3899
+limit_top = -3840
+limit_right = 4288
+limit_bottom = 4352
+editor_draw_limits = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1408280592]
 position = Vector2(0, 3)
