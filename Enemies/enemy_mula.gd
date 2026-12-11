@@ -9,7 +9,6 @@ func _ready() -> void:
 	super._ready()
 
 func die() -> void:
-    var game_over = get_tree().current_scene.get_node("GameOver")
-    game_over.show_victory()
-
-    super.die()
+	var game_over = get_tree().current_scene.get_node("GameOver")
+	game_over.show_victory()
+	super.die()
