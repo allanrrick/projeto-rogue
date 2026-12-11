@@ -7,3 +7,8 @@ func _ready() -> void:
 	exp_drop = 1
 
 	super._ready()
+
+func die() -> void:
+	var game_over = get_tree().current_scene.get_node("GameOver")
+	game_over.show_victory()
+	super.die()
