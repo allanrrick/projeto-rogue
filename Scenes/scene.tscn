@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://y3r6p64s3540" path="res://Enemies/enemy_tutu.tscn" id="11_fi6k0"]
 [ext_resource type="PackedScene" uid="uid://s47if32ojs7h" path="res://Enemies/enemy_cuca.tscn" id="12_lnogb"]
 [ext_resource type="PackedScene" uid="uid://b550xy0jsbp8s" path="res://Enemies/enemy_mula.tscn" id="15_n6w6e"]
+[ext_resource type="PackedScene" path="res://Scenes/game_over.tscn" id="game_over"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lrus4"]
 bg_color = Color(0.055173576, 0.74277526, 0.091015704, 1)
@@ -2614,3 +2615,6 @@ shape = SubResource("RectangleShape2D_jsbgv")
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=441394373]
 position = Vector2(195, 4352.5)
 shape = SubResource("RectangleShape2D_ne0td")
+
+
+[node name="GameOver" parent="." instance=ExtResource("game_over")]

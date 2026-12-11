@@ -142,6 +142,8 @@ func receber_dano(quantidade: int) -> void:
 func morrer() -> void:
 	esta_morto = true
 	velocity = Vector2.ZERO
+	var game_over = get_tree().current_scene.get_node("GameOver")
+    game_over.show_defeat()
 
 func _on_hurt_box_hurt(damage: Variant, _angle, _knockback) -> void:
 	receber_dano(int(damage))
