@@ -14,6 +14,11 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	var game_over = get_tree().current_scene.get_node_or_null("GameOver")
+
+	if game_over and game_over.visible:
+		return
+
 	if event.is_action_pressed("ui_cancel"):
 		if get_tree().paused:
 			_resume_game()

@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://y3r6p64s3540" path="res://Enemies/enemy_tutu.tscn" id="11_fi6k0"]
 [ext_resource type="PackedScene" uid="uid://s47if32ojs7h" path="res://Enemies/enemy_cuca.tscn" id="12_lnogb"]
 [ext_resource type="PackedScene" uid="uid://b550xy0jsbp8s" path="res://Enemies/enemy_mula.tscn" id="15_n6w6e"]
+[ext_resource type="PackedScene" path="res://Scenes/game_over.tscn" id="game_over"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lrus4"]
 bg_color = Color(0.055173576, 0.74277526, 0.091015704, 1)
@@ -2527,7 +2528,12 @@ tile_map_data = PackedByteArray("AADu//f/AAA+AAAAAADu//j/AAA+AAEAAADv//f/AAA/AAA
 tile_set = SubResource("TileSet_ydet6")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1530858130]
-script = ExtResource("4_hud")
+script = ExtResource("4_hud")   
+
+[node name="UpgradeList" type="HBoxContainer" parent="CanvasLayer"]
+offset_left = 20.0
+offset_top = 20.0
+theme_override_constants/separation = 5
 
 [node name="EnemySpawner" parent="." unique_id=1691855432 instance=ExtResource("5_3bdrj")]
 spawns = Array[ExtResource("6_lnogb")]([SubResource("Resource_v14hi"), SubResource("Resource_mn0nn"), SubResource("Resource_20iik"), SubResource("Resource_l8vl3"), SubResource("Resource_oid2v"), SubResource("Resource_n0gyp"), SubResource("Resource_81khf")])
@@ -2614,3 +2620,6 @@ shape = SubResource("RectangleShape2D_jsbgv")
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=441394373]
 position = Vector2(195, 4352.5)
 shape = SubResource("RectangleShape2D_ne0td")
+
+
+[node name="GameOver" parent="." instance=ExtResource("game_over")]
