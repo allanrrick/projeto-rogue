@@ -126,24 +126,24 @@ const UPGRADES = {
 		"type": "upgrade"
 	},
 	"size1":{
-		"icon": ICON_PATH + "upgrade_template.png",
-		"display_name": "Tamanho do Projétil",
+		"icon": ICON_PATH + "berrante.png",
+		"display_name": "Berrante",
 		"details": "Aumenta o tamanho dos projéteis em 10% do tamanho base",
 		"level": "Level: 1",
 		"prerequisite": [],
 		"type": "upgrade"
 	},
 	"size2":{
-		"icon": ICON_PATH + "upgrade_template.png",
-		"display_name": "Tamanho do Projétil",
+		"icon": ICON_PATH + "berrante.png",
+		"display_name": "Berrante",
 		"details": "Aumenta o tamanho dos projéteis em 10% do tamanho base",
 		"level": "Level: 2",
 		"prerequisite": ["size1"],
 		"type": "upgrade"
 	},
 	"size3":{
-		"icon": ICON_PATH + "upgrade_template.png",
-		"display_name": "Tamanho do Projétil",
+		"icon": ICON_PATH + "berrante.png",
+		"display_name": "Berrante",
 		"details": "Aumenta o tamanho dos projéteis em 10% do tamanho base",
 		"level": "Level: 3",
 		"prerequisite": ["size2"],
@@ -190,8 +190,8 @@ const UPGRADES = {
 		"type": "upgrade"
 	},
 	"food":{
-		"icon": ICON_PATH + "upgrade_template.png",
-		"display_name": "Comida",
+		"icon": ICON_PATH + "feijoada.png",
+		"display_name": "Feijoada",
 		"details": "Recupera 20 Pontos de Vida",
 		"level": "N/A",
 		"prerequisite": [],
