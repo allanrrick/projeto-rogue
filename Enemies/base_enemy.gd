@@ -3,6 +3,11 @@ extends CharacterBody2D
 
 @export var movement_speed: float = 20.0
 @export var hp = 10;
+@export var enemy_damage: int = 5:
+	set(value):
+		enemy_damage = value
+		if hit_box:
+			hit_box.damage = value
 ## O quão rápido o inimigo se recupera do knockback
 @export var knockback_recovery = 3.5
 ## A quantidade de exp que a fruta que o inimigo dropa concede
@@ -15,6 +20,7 @@ var knockback = Vector2.ZERO
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var anim: AnimationPlayer = $AnimationPlayer
 @onready var danoInimigo: AudioStreamPlayer = $danoInimigo
+@onready var hit_box: Area2D = $HitBox
 
 const EXPLOSION_PARTICLE: PackedScene = preload("res://Assets/Shaders/pixel_explosion_particle.tscn")
 const EXP_FRUIT: PackedScene = preload("res://Scenes/Loot/exp_fruit.tscn")
@@ -22,6 +28,7 @@ const EXP_FRUIT: PackedScene = preload("res://Scenes/Loot/exp_fruit.tscn")
 signal remove_from_array(object: Object) #Sinal emitido para a hurtbox do tipo HitOnce 
 
 func _ready() -> void:
+	hit_box.damage = enemy_damage
 	anim.play("wobble")
 
 

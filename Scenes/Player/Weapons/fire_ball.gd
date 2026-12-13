@@ -38,9 +38,18 @@ func _ready():
 			damage = 8;
 			attack_size = 1.0 * (1 + player.weapon_size);
 			knockback_strength = 50;
+		4:
+			hp = 2;
+			speed = 100;
+			damage = 8;
+			attack_size = 1.0 * (1 + player.weapon_size);
+			knockback_strength = 50;
 			
 	timer.start();
 	projectile_effect = ParticleFx.add_effect("fire_ball", global_position, self)
+	var tween = create_tween()
+	tween.tween_property(self,"scale",Vector2(1,1)*attack_size,1).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
+	tween.play()
 	
 func _physics_process(delta: float) -> void:
 	position += angle * speed * delta;
@@ -55,7 +64,6 @@ func enemy_hit(charge = 1):
 func _on_timer_timeout() -> void:
 	remove_from_array.emit(self)
 	queue_free();
-
 
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
 	remove_from_array.emit(self)

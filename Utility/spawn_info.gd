@@ -1,10 +1,9 @@
 extends Resource
 class_name SpawnInfo
 
-@export var time_start:int
-@export var time_end:int
-@export var enemy:PackedScene
-@export var enemy_num:int
-@export var enemy_spawn_delay:int
+@export var time_start: float = 0.0
+@export var time_end: float = 30.0
 
-var spawn_delay_counter = 0
+@export var enemy_spawn_delay: float = 2.0
+
+@export var enemies: Array[EnemySpawnInfo] = []

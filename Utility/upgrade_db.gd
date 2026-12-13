@@ -8,7 +8,7 @@ const UPGRADES = {
 	"fireball1":{
 		"icon": WEAPON_PATH + "fire_ball.png",
 		"display_name": "Bola de Fogo",
-		"details": "Uma bola flamejanto lançada aleatoriamente",
+		"details": "Uma bola flamejante lançada aleatoriamente",
 		"level": "Level: 1",
 		"prerequisite": [],
 		"type": "weapon"
@@ -35,6 +35,38 @@ const UPGRADES = {
 		"details": "2 bolas de fogo adicionais são lançadas",
 		"level": "Level: 4",
 		"prerequisite": ["fireball3"],
+		"type": "weapon"
+	},
+	"cursedbone1":{
+		"icon": WEAPON_PATH + "cursed_bone.png",
+		"display_name": "Ossos Amaldiçoados",
+		"details": "Um osso amaldiçoado que orbita o personagem",
+		"level": "Level: 1",
+		"prerequisite": [],
+		"type": "weapon"
+	},
+	"cursedbone2":{
+		"icon": WEAPON_PATH + "cursed_bone.png",
+		"display_name": "Ossos Amaldiçoados",
+		"details": "Aumenta a duração em +5s e o dano em +3",
+		"level": "Level: 2",
+		"prerequisite": ["cursedbone1"],
+		"type": "weapon"
+	},
+	"cursedbone3":{
+		"icon": WEAPON_PATH + "cursed_bone.png",
+		"display_name": "Ossos Amaldiçoados",
+		"details": "Aumenta a velocidade da orbita e lança 1 osso adicional",
+		"level": "Level: 3",
+		"prerequisite": ["cursedbone2"],
+		"type": "weapon"
+	},
+	"cursedbone4":{
+		"icon": WEAPON_PATH + "cursed_bone.png",
+		"display_name": "Ossos Amaldiçoados",
+		"details": "Aumenta a duração e a velocidade da orbita",
+		"level": "Level: 4",
+		"prerequisite": ["cursedbone3"],
 		"type": "weapon"
 	},
 	"armor1":{
@@ -72,7 +104,7 @@ const UPGRADES = {
 	"speed1":{
 		"icon": ICON_PATH + "feather.png",
 		"display_name": "Pena Veloz",
-		"details": "Aumenta a Velocidade de Movimento em 50% do valor base",
+		"details": "Aumenta a Velocidade de Movimento em 5% do valor base",
 		"level": "Level: 1",
 		"prerequisite": [],
 		"type": "upgrade"
@@ -80,7 +112,7 @@ const UPGRADES = {
 	"speed2":{
 		"icon": ICON_PATH + "feather.png",
 		"display_name": "Pena Veloz",
-		"details": "Aumenta a Velocidade de Movimento em um adicional de 50% do valor base",
+		"details": "Aumenta a Velocidade de Movimento em um adicional de 5% do valor base",
 		"level": "Level: 2",
 		"prerequisite": ["speed1"],
 		"type": "upgrade"
@@ -88,30 +120,30 @@ const UPGRADES = {
 	"speed3":{
 		"icon": ICON_PATH + "feather.png",
 		"display_name": "Pena Veloz",
-		"details": "Aumenta a Velocidade de Movimento em um adicional de 50% do valor base",
+		"details": "Aumenta a Velocidade de Movimento em um adicional de 5% do valor base",
 		"level": "Level: 3",
 		"prerequisite": ["speed2"],
 		"type": "upgrade"
 	},
 	"size1":{
-		"icon": ICON_PATH + "upgrade_template.png",
-		"display_name": "Tamanho do Projétil",
+		"icon": ICON_PATH + "berrante.png",
+		"display_name": "Berrante",
 		"details": "Aumenta o tamanho dos projéteis em 10% do tamanho base",
 		"level": "Level: 1",
 		"prerequisite": [],
 		"type": "upgrade"
 	},
 	"size2":{
-		"icon": ICON_PATH + "upgrade_template.png",
-		"display_name": "Tamanho do Projétil",
+		"icon": ICON_PATH + "berrante.png",
+		"display_name": "Berrante",
 		"details": "Aumenta o tamanho dos projéteis em 10% do tamanho base",
 		"level": "Level: 2",
 		"prerequisite": ["size1"],
 		"type": "upgrade"
 	},
 	"size3":{
-		"icon": ICON_PATH + "upgrade_template.png",
-		"display_name": "Tamanho do Projétil",
+		"icon": ICON_PATH + "berrante.png",
+		"display_name": "Berrante",
 		"details": "Aumenta o tamanho dos projéteis em 10% do tamanho base",
 		"level": "Level: 3",
 		"prerequisite": ["size2"],
@@ -153,13 +185,13 @@ const UPGRADES = {
 		"icon": ICON_PATH + "cauldron.png",
 		"display_name": "Caldeirão",
 		"details": "Suas armas disparam mais 1 projétil adicional",
-		"level": "Level:2",
+		"level": "Level: 2",
 		"prerequisite": ["amount1"],
 		"type": "upgrade"
 	},
 	"food":{
-		"icon": ICON_PATH + "upgrade_template.png",
-		"display_name": "Comida",
+		"icon": ICON_PATH + "feijoada.png",
+		"display_name": "Feijoada",
 		"details": "Recupera 20 Pontos de Vida",
 		"level": "N/A",
 		"prerequisite": [],

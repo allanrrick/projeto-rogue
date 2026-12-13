@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ch10e0101hhtm"]
 
-[ext_resource type="Script" uid="uid://dw2yx1ybse0v" path="res://Scenes/Player/fire_ball.gd" id="1_vbcgg"]
+[ext_resource type="Script" uid="uid://dw2yx1ybse0v" path="res://Scenes/Player/Weapons/fire_ball.gd" id="1_vbcgg"]
 [ext_resource type="Material" uid="uid://dsrda5x6gtwkr" path="res://Particles/fire_ball_particles.tres" id="2_vbcgg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]

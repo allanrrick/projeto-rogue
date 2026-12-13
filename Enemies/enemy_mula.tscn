@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://b550xy0jsbp8s"]
+
+[ext_resource type="Script" uid="uid://bjmu8d3aq5tws" path="res://Enemies/enemy_mula.gd" id="1_3o860"]
+[ext_resource type="Shader" uid="uid://drkprdve5vj8m" path="res://Assets/Shaders/hit_flash.gdshader" id="2_fiuo5"]
+[ext_resource type="Texture2D" uid="uid://3cf44vovqarn" path="res://Assets/Enemies/mula_sheet.png" id="3_3o860"]
+[ext_resource type="PackedScene" uid="uid://soxxpmjui745" path="res://Utility/hurt_box.tscn" id="4_wgeqy"]
+[ext_resource type="PackedScene" uid="uid://b7cccdovh8cq" path="res://Utility/hit_box.tscn" id="5_n8ftf"]
+[ext_resource type="AudioStream" uid="uid://do3xfxh4eipau" path="res://Assets/Audio/SFX/hitInimigo.wav" id="6_4iogl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_572h1"]
+resource_local_to_scene = true
+shader = ExtResource("2_fiuo5")
+shader_parameter/active = false
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3o860"]
+atlas = ExtResource("3_3o860")
+region = Rect2(0, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fiuo5"]
+atlas = ExtResource("3_3o860")
+region = Rect2(50, 0, 50, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bhunq"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3o860")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fiuo5")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 4.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lrus4"]
+height = 22.0
+
+[sub_resource type="Animation" id="Animation_3ih25"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:material:shader_parameter/active")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_rt1x0"]
+resource_name = "hitflash"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:material:shader_parameter/active")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+
+[sub_resource type="Animation" id="Animation_bxkaj"]
+resource_name = "wobble"
+length = 1.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.08726646, 0.0, -0.08726646]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_47qgu"]
+_data = {
+&"RESET": SubResource("Animation_3ih25"),
+&"hitflash": SubResource("Animation_rt1x0"),
+&"wobble": SubResource("Animation_bxkaj")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5iikr"]
+size = Vector2(28, 33)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lvr6j"]
+size = Vector2(24, 28)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=668914388]
+collision_layer = 4
+collision_mask = 3
+motion_mode = 1
+script = ExtResource("1_3o860")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1863477398]
+texture_filter = 1
+material = SubResource("ShaderMaterial_572h1")
+sprite_frames = SubResource("SpriteFrames_bhunq")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=329784307]
+position = Vector2(1, 10)
+shape = SubResource("CapsuleShape2D_lrus4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1954978298]
+libraries/ = SubResource("AnimationLibrary_47qgu")
+
+[node name="HurtBox" parent="." unique_id=1460403530 instance=ExtResource("4_wgeqy")]
+collision_layer = 4
+collision_mask = 4
+HurtBoxType = 1
+
+[node name="CollisionShape2D" parent="HurtBox" index="0" unique_id=1960352396]
+light_mask = 4
+visibility_layer = 4
+position = Vector2(2, 5.5)
+shape = SubResource("RectangleShape2D_5iikr")
+
+[node name="HitBox" parent="." unique_id=1350827808 instance=ExtResource("5_n8ftf")]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" parent="HitBox" index="0" unique_id=444474895]
+position = Vector2(2, 6)
+shape = SubResource("RectangleShape2D_lvr6j")
+
+[node name="danoInimigo" type="AudioStreamPlayer" parent="." unique_id=1587654474]
+stream = ExtResource("6_4iogl")
+volume_db = -5.673
+max_polyphony = 4
+
+[connection signal="hurt" from="HurtBox" to="." method="_on_hurt_box_hurt"]
+
+[editable path="HurtBox"]
+[editable path="HitBox"]
