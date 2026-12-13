@@ -2548,8 +2548,8 @@ autoplay = true
 [node name="Loot" type="Node2D" parent="." unique_id=2105099811 groups=["loot"]]
 
 [node name="ExperienceFruit" parent="Loot" unique_id=1694004884 instance=ExtResource("8_6yy46")]
-position = Vector2(73, -28)
-experience = 2000
+position = Vector2(555, 380)
+experience = 50
 
 [node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1110640112]
 script = ExtResource("9_f6sb3")
