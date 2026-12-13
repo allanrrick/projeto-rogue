@@ -185,7 +185,7 @@ const UPGRADES = {
 		"icon": ICON_PATH + "cauldron.png",
 		"display_name": "Caldeirão",
 		"details": "Suas armas disparam mais 1 projétil adicional",
-		"level": "Level:2",
+		"level": "Level: 2",
 		"prerequisite": ["amount1"],
 		"type": "upgrade"
 	},

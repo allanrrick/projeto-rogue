@@ -2549,7 +2549,7 @@ autoplay = true
 
 [node name="ExperienceFruit" parent="Loot" unique_id=1694004884 instance=ExtResource("8_6yy46")]
 position = Vector2(73, -28)
-experience = 100
+experience = 2000
 
 [node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1110640112]
 script = ExtResource("9_f6sb3")
